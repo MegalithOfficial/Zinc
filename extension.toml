@@ -1,0 +1,32 @@
+id = "zinc-zig"
+name = "Zinc (Zig)"
+description = "Zig support for Zed."
+version = "0.0.1"
+schema_version = 1
+authors = ["MegalithOfficial"]
+repository = "https://github.com/MegalithOfficial/Zinc"
+
+[language_servers.zls]
+name = "ZLS"
+language = "Zig"
+
+[grammars.zig]
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-zig"
+commit = "6479aa13f32f701c383083d8b28360ebd682fb7d"
+
+[debug_locators.zig-locator]
+
+[[capabilities]]
+kind = "process:exec"
+command = "*"
+args = ["version"]
+
+[[capabilities]]
+kind = "process:exec"
+command = "*"
+args = ["--version"]
+
+[[capabilities]]
+kind = "download_file"
+host = "*"
+path = ["**"]

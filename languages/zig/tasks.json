@@ -1,0 +1,36 @@
+[
+  {
+    "label": "zig build run",
+    "command": "zig",
+    "args": ["build", "run"],
+    "tags": ["zig-build-run"]
+  },
+  {
+    "label": "zig build test",
+    "command": "zig",
+    "args": ["build", "test"]
+  },
+  {
+    "label": "zig test",
+    "command": "zig",
+    "args": [
+      "test",
+      "$ZED_FILE",
+      "--test-filter",
+      "\"$ZED_CUSTOM_ZIG_TEST_NAME\""
+    ],
+    "tags": ["zig-test"]
+  },
+  {
+    "label": "Zinc: Refresh toolchain cache",
+    "command": "touch .zinc-refresh; echo 'Zinc refresh requested. Restart ZLS to apply.'",
+    "use_new_terminal": false,
+    "reveal": "always",
+    "shell": {
+      "with_arguments": {
+        "program": "/bin/sh",
+        "args": ["-c"]
+      }
+    }
+  }
+]
